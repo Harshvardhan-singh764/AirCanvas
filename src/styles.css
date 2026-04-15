@@ -1,0 +1,184 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #0d0d0f;
+  color: #f5f5f7;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #0d0d0f;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, rgba(28, 95, 255, 0.12), transparent 28%),
+    #0d0d0f;
+}
+
+.camera-layer,
+.canvas-layer,
+.overlay-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.camera-layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  filter: brightness(0.8) saturate(1.05);
+}
+
+.canvas-stack {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 13, 15, 0.4);
+}
+
+.canvas-layer canvas,
+.overlay-layer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.control-bar {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 15;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+}
+
+.panel-toggle,
+.action-button {
+  border: none;
+  border-radius: 18px;
+  background: rgba(20, 22, 29, 0.95);
+  color: #f5f5f7;
+  padding: 12px 16px;
+  cursor: pointer;
+  font: 13px Inter, system-ui, sans-serif;
+}
+
+.panel-toggle:hover,
+.action-button:hover {
+  background: rgba(40, 42, 56, 0.98);
+}
+
+.cursor-ring {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 40px rgba(112, 134, 255, 0.18);
+  pointer-events: none;
+  z-index: 12;
+  transform: translate(-50%, -50%);
+}
+
+.panel-shell {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(360px, 96vw);
+  padding: 24px;
+  box-sizing: border-box;
+  background: rgba(15, 15, 20, 0.84);
+  backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 20;
+}
+
+.panel-shell h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.panel-shell label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.panel-shell input,
+.panel-shell button,
+.panel-shell select {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(14, 14, 19, 0.86);
+  color: #f5f5f7;
+  padding: 12px 14px;
+  font: 13px Inter, system-ui, sans-serif;
+}
+
+.panel-shell button {
+  margin-top: 12px;
+}
+
+.panel-shell .file-list {
+  margin: 14px 0 0;
+  max-height: 220px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.panel-shell .file-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.status-chip {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.95);
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  z-index: 15;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-chip.error-chip {
+  bottom: 70px;
+  background: rgba(220, 38, 38, 0.9);
+  color: #ffffff;
+}
